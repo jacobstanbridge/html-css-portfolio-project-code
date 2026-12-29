@@ -13,7 +13,7 @@
 }
 
 body {
-    background-color: #f1fbf3;
+    background-color: #ffffff;
     font-family: "Brosta", sans-serif;
     margin-top: 3rem;
     margin-bottom: 3rem;
@@ -33,16 +33,35 @@ h1 {
 }
 
 h2 {
-    font-size: 3rem;
-    color: #DCA387;
+    font-size: 4rem;
+    color: #ffffff;
     margin-bottom: 1rem;
+    margin-top: 1rem;
 }
 
 header > img {
     display: block;
-    margin: 0 auto;
+    margin: 2rem auto;
     width: 100px;
     height: auto;
+}
+
+nav {
+    background-color: #DCA387;
+    padding: 1rem 1rem;
+    margin-bottom: 2rem;
+    border-radius: 20px;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.2rem;
+}
+
+nav a:hover,
+nav a:focus {
+    text-decoration: underline;
 }
 
 nav ul {
@@ -51,7 +70,7 @@ nav ul {
     padding: 0;
     display: flex;
     justify-content: center;
-    gap: 2rem;
+    gap: 4rem;
 }
 
 nav li {
@@ -60,25 +79,92 @@ nav li {
 
 section {
     display: flex;
+    text-align: center;
+    gap: 1rem 1rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+
+section li {
+    text-align: left;
+    margin: 0 1rem;
 }
 
 article {
     flex: 1;
     padding: 1rem;
+    text-align: center;
+}
+
+#design {
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+        url("images/design.jpg");
+    background-size: cover;
+    background-position: center 45%;
+    padding: 6rem 2rem;
+    border-radius: 20px;
+    color: #ffffff;
+}
+
+#design > p:first-child {
+    bacjkground-color: #DCA387;
+    margin-bottom: 0rem;
+}
+
+#landscaping {
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+        url("images/landscaping.jpg");
+    background-size: cover;
+    background-position: center 45%;
+    padding: 6rem 2rem;
+    border-radius: 20px;
+    color: #ffffff;
+}
+
+#maintenance {
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+        url("images/maintenance.jpg");
+    background-size: cover;
+    background-position: center 45%;
+    padding: 6rem 2rem;
+    border-radius: 20px;
+    color: #ffffff;
+}
+
+#our-plants {
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+        url("images/our-plants.jpg");
+    background-size: cover;
+    background-position: center 45%;
+    padding: 6rem 2rem;
+    border-radius: 20px;
+    color: #ffffff;
 }
 
 footer img {
     display: block;
-    margin: 0 auto;
+    margin: 2rem auto;
     width: 100px;
     height: auto;
 }
 
 footer {
     display:flex;
+    align-items: center;
     text-align: center;
     margin-top: 2rem;
     font-size: 0.7rem;
+    border-top: 0.5rem solid #DCA387;
+    background-color: #fdc5a8;
+}
+
+footer p {
+    margin: 2rem auto;
+    padding: 4rem;
 }
 
 footer div {
