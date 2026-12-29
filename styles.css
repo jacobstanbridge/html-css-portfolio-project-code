@@ -3,8 +3,8 @@ body {
     font-family: brosta, sans-serif;
     margin-top: 3rem;
     margin-bottom: 3rem;
-    margin-left: 2rem;
-    margin-right: 2rem;
+    margin-left: 5%;
+    margin-right: 5%;
 }
 
 h1 {
@@ -18,4 +18,31 @@ h2 {
     font-size: 2rem;
     color: #028413;
     margin-bottom: 1rem;
+}
+
+header > img {
+    display: block;
+    margin: 0 auto;
+    width: 100px;
+    height: auto;
+}
+
+nav ul {
+    list-style-type: none;
+    text-align: center;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+nav li {
+    display: inline-block;
+}
+
+footer > img {
+    display: block;
+    margin: 0 auto;
+    width: 100px;
+    height: auto;
 }
