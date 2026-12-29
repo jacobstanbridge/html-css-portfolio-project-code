@@ -1,22 +1,40 @@
+@font-face {
+    font-family: "Brosta";
+    src: url("fonts/brosta.otf") format("opentype");
+    font-weight: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Noira";
+    src: url("fonts/noira-bold-script.otf") format("opentype");
+    font-weight: bold;
+    font-display: swap;
+}
+
 body {
-    background-color: #6ed489;
-    font-family: brosta, sans-serif;
+    background-color: #f1fbf3;
+    font-family: "Brosta", sans-serif;
     margin-top: 3rem;
     margin-bottom: 3rem;
     margin-left: 5%;
     margin-right: 5%;
 }
 
+h1, h2, h3, h4, h5, h6 {
+    font-family: "Noira", cursive;
+}
+
 h1 {
-    font-size: 3rem;
-    color: #028413;
+    font-size: 4rem;
+    color: #DCA387;
     text-align: center;
     margin-bottom: 2rem;
 }
 
 h2 {
-    font-size: 2rem;
-    color: #028413;
+    font-size: 3rem;
+    color: #DCA387;
     margin-bottom: 1rem;
 }
 
@@ -40,9 +58,29 @@ nav li {
     display: inline-block;
 }
 
-footer > img {
+section {
+    display: flex;
+}
+
+article {
+    flex: 1;
+    padding: 1rem;
+}
+
+footer img {
     display: block;
     margin: 0 auto;
     width: 100px;
     height: auto;
+}
+
+footer {
+    display:flex;
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.7rem;
+}
+
+footer div {
+    flex: 1;
 }
