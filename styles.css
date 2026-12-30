@@ -12,13 +12,21 @@
     font-display: swap;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
 body {
     background-color: #ffffff;
     font-family: "Brosta", sans-serif;
-    margin-top: 3rem;
-    margin-bottom: 3rem;
-    margin-left: 5%;
-    margin-right: 5%;
+    margin: 0rem 0 0;
+}
+
+header, nav, main {
+    margin-left: 3%;
+    margin-right: 3%;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -33,22 +41,23 @@ h1 {
 }
 
 h2 {
-    font-size: 4rem;
+    font-size: 3rem;
     color: #ffffff;
     margin-bottom: 1rem;
     margin-top: 1rem;
+    font-size: clamp(2rem, 4vw, 3rem);
 }
 
 header > img {
     display: block;
     margin: 2rem auto;
-    width: 100px;
+    width: 200px;
     height: auto;
 }
 
 nav {
     background-color: #DCA387;
-    padding: 1rem 1rem;
+    padding: 0.1rem 1rem;
     margin-bottom: 2rem;
     border-radius: 20px;
 }
@@ -57,11 +66,18 @@ nav a {
     color: #ffffff;
     text-decoration: none;
     font-size: 1.2rem;
+    padding-bottom: 0.1rem;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: right bottom;
+    background-size: 0 1px;
+    transition: background-size 0.2s ease-in-out;
 }
 
 nav a:hover,
 nav a:focus {
-    text-decoration: underline;
+    background-size: 100% 2px;
+    background-position: left bottom;
 }
 
 nav ul {
@@ -94,6 +110,35 @@ article {
     flex: 1;
     padding: 1rem;
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    scroll-margin-top: 2rem;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+article::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: inherit;
+    transition: transform 0.3s ease-in-out, filter 0.3s ease-in-out;
+}
+
+article:hover::before {
+    transform: scale(1.05);
+    filter: brightness(0.7);
+}
+
+article h2 {
+    transition: color 0.3s ease-in-out;
+}
+
+article:hover h2 {
+    color: #DCA387;
 }
 
 #design {
@@ -107,9 +152,12 @@ article {
     color: #ffffff;
 }
 
-#design > p:first-child {
-    bacjkground-color: #DCA387;
-    margin-bottom: 0rem;
+#design > p:nth-child(2) {
+    background-color: #26877F;
+    border-radius: 999px;
+    width: fit-content;
+    padding: 0.2rem 1rem;
+    margin: 0.5rem auto;
 }
 
 #landscaping {
@@ -169,4 +217,19 @@ footer p {
 
 footer div {
     flex: 1;
+}
+
+@media (max-width: 900px) {
+    section {
+        flex-direction: column;
+    }
+
+    h2 {
+        font-size: 2.5rem;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        gap: 1rem 2rem;
+    }
 }
