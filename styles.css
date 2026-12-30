@@ -1,3 +1,4 @@
+/* Fonts */
 @font-face {
     font-family: "Brosta";
     src: url("fonts/brosta.otf") format("opentype");
@@ -12,6 +13,15 @@
     font-display: swap;
 }
 
+/* Colors */
+:root {
+    --peach: #DCA387;
+    --peach-light: #fdc5a8;
+    --teal: #1f756e;
+    --white: #ffffff;
+}
+
+/* Base */
 @media (prefers-reduced-motion: no-preference) {
     html {
         scroll-behavior: smooth;
@@ -19,9 +29,9 @@
 }
 
 body {
-    background-color: #ffffff;
+    background-color: var(--white);
     font-family: "Brosta", sans-serif;
-    margin: 0rem 0 0;
+    margin: 0;
 }
 
 header, nav, main {
@@ -29,41 +39,45 @@ header, nav, main {
     margin-right: 3%;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1, h2 {
     font-family: "Noira", cursive;
 }
 
-h1 {
-    font-size: 4rem;
-    color: #DCA387;
-    text-align: center;
-    margin-bottom: 2rem;
-}
-
 h2 {
-    font-size: 3rem;
-    color: #ffffff;
-    margin-bottom: 1rem;
-    margin-top: 1rem;
-    font-size: clamp(2rem, 4vw, 3rem);
+    font-size: clamp(1.5rem, 3vw, 3rem);
+    margin: 1rem 0;
 }
 
-header > img {
+/* Header */
+h1 {
+    margin: 0;
+}
+
+header img {
     display: block;
     margin: 2rem auto;
     width: 200px;
     height: auto;
 }
 
+/* Navigation */
 nav {
-    background-color: #DCA387;
     padding: 0.1rem 1rem;
-    margin-bottom: 2rem;
+    margin-bottom: 1rem;
+    border: 0.1rem solid var(--peach);
     border-radius: 20px;
 }
 
+nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 6rem;
+    padding: 0;
+    list-style-type: none;
+}
+
 nav a {
-    color: #ffffff;
+    color: var(--teal);
     text-decoration: none;
     font-size: 1.2rem;
     padding-bottom: 0.1rem;
@@ -80,45 +94,36 @@ nav a:focus {
     background-position: left bottom;
 }
 
-nav ul {
-    list-style-type: none;
-    text-align: center;
-    padding: 0;
-    display: flex;
-    justify-content: center;
-    gap: 4rem;
-}
-
-nav li {
-    display: inline-block;
-}
-
+/* Articles */
 section {
     display: flex;
-    text-align: center;
-    gap: 1rem 1rem;
+    gap: 1rem;
     margin-top: 1rem;
     margin-bottom: 1rem;
 }
 
-section li {
-    text-align: left;
-    margin: 0 1rem;
-}
-
 article {
+    --photo: none; /* each article sets its own photo below */
     flex: 1;
-    padding: 1rem;
-    text-align: center;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    scroll-margin-top: 2rem;
     position: relative;
     isolation: isolate;
     overflow: hidden;
+    padding: 6rem 2rem;
+    border-radius: 20px;
+    color: var(--white);
+    text-align: center;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+        var(--photo);
+    background-size: cover;
+    background-position: center 45%;
+    scroll-margin-top: 2rem;
 }
 
+/* Copy of the background, so the photo can zoom without the text */
 article::before {
     content: "";
     position: absolute;
@@ -138,59 +143,52 @@ article h2 {
 }
 
 article:hover h2 {
-    color: #DCA387;
+    color: var(--peach);
 }
 
 #design {
-    background-image:
-        linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
-        url("images/design.jpg");
-    background-size: cover;
-    background-position: center 45%;
-    padding: 6rem 2rem;
-    border-radius: 20px;
-    color: #ffffff;
+    --photo: url("images/design.jpg");
+    box-sizing: border-box;
+    min-height: 30rem;
 }
 
-#design > p:nth-child(2) {
-    background-color: #26877F;
+#design h2 {
+    font-size: clamp(3rem, 6vw, 3.5rem);
+}
+
+#landscaping {
+    --photo: url("images/landscaping.jpg");
+}
+
+#maintenance {
+    --photo: url("images/maintenance.jpg");
+}
+
+#our-plants {
+    --photo: url("images/our-plants.jpg");
+}
+
+.award {
+    background-color: var(--teal);
     border-radius: 999px;
     width: fit-content;
     padding: 0.2rem 1rem;
     margin: 0.5rem auto;
 }
 
-#landscaping {
-    background-image:
-        linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
-        url("images/landscaping.jpg");
-    background-size: cover;
-    background-position: center 45%;
-    padding: 6rem 2rem;
-    border-radius: 20px;
-    color: #ffffff;
+/* Footer */
+footer {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    border-top: 0.5rem solid var(--peach);
+    background-color: var(--peach-light);
 }
 
-#maintenance {
-    background-image:
-        linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
-        url("images/maintenance.jpg");
-    background-size: cover;
-    background-position: center 45%;
-    padding: 6rem 2rem;
-    border-radius: 20px;
-    color: #ffffff;
-}
-
-#our-plants {
-    background-image:
-        linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
-        url("images/our-plants.jpg");
-    background-size: cover;
-    background-position: center 45%;
-    padding: 6rem 2rem;
-    border-radius: 20px;
-    color: #ffffff;
+footer div {
+    flex: 1;
 }
 
 footer img {
@@ -200,32 +198,19 @@ footer img {
     height: auto;
 }
 
-footer {
-    display:flex;
-    align-items: center;
-    text-align: center;
-    margin-top: 2rem;
-    font-size: 0.7rem;
-    border-top: 0.5rem solid #DCA387;
-    background-color: #fdc5a8;
-}
-
 footer p {
     margin: 2rem auto;
     padding: 4rem;
 }
 
-footer div {
-    flex: 1;
-}
-
+/* Small screens */
 @media (max-width: 900px) {
     section {
         flex-direction: column;
     }
 
     h2 {
-        font-size: 2.5rem;
+        font-size: min(10vw, 2.5rem);
     }
 
     nav ul {
