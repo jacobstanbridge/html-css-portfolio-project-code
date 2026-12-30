@@ -1,8 +1,8 @@
 # Lucky Shrub
 
-A responsive home page for a fictional garden design firm, built with HTML and CSS as a course project.
+A responsive home page for a fictional garden design firm, built with HTML and CSS for the Meta HTML and CSS in-depth course project on Coursera.
 
-**[View the live site](https://jacobstanbridge.github.io/html-css-portfolio-project/)** · **[Read the case study](ADD-LINK)**
+**[View the live site](https://jacobstanbridge.github.io/html-css-portfolio-project/)**
 
 ![Lucky Shrub home page on desktop](images/homepage-screenshot.png)
 
