@@ -15,10 +15,11 @@
 
 /* Colors */
 :root {
-    --peach: #DCA387;
-    --peach-light: #fdc5a8;
-    --teal: #1f756e;
-    --white: #ffffff;
+    --color-accent: #DCA387;
+    --color-surface-footer: #fdc5a8;
+    --color-primary: #1f756e;
+    --color-background: #f9f4b1;
+    --color-text-on-photo: #ffffff;
 }
 
 /* Base */
@@ -29,7 +30,7 @@
 }
 
 body {
-    background-color: var(--white);
+    background-color: var(--color-background);
     font-family: "Brosta", sans-serif;
     margin: 0;
 }
@@ -64,7 +65,7 @@ header img {
 nav {
     padding: 0.1rem 1rem;
     margin-bottom: 1rem;
-    border: 0.1rem solid var(--peach);
+    border: 0.1rem solid var(--color-accent);
     border-radius: 20px;
 }
 
@@ -77,7 +78,7 @@ nav ul {
 }
 
 nav a {
-    color: var(--teal);
+    color: var(--color-primary);
     text-decoration: none;
     font-size: 1.2rem;
     padding-bottom: 0.1rem;
@@ -113,7 +114,7 @@ article {
     overflow: hidden;
     padding: 6rem 2rem;
     border-radius: 20px;
-    color: var(--white);
+    color: var(--color-text-on-photo);
     text-align: center;
     background-image:
         linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
@@ -143,7 +144,7 @@ article h2 {
 }
 
 article:hover h2 {
-    color: var(--peach);
+    color: var(--color-accent);
 }
 
 #design {
@@ -169,7 +170,7 @@ article:hover h2 {
 }
 
 .award {
-    background-color: var(--teal);
+    background-color: var(--color-primary);
     border-radius: 999px;
     width: fit-content;
     padding: 0.2rem 1rem;
@@ -183,8 +184,8 @@ footer {
     text-align: center;
     margin-top: 2rem;
     font-size: 0.9rem;
-    border-top: 0.5rem solid var(--peach);
-    background-color: var(--peach-light);
+    border-top: 0.5rem solid var(--color-accent);
+    background-color: var(--color-surface-footer);
 }
 
 footer div {
